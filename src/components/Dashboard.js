@@ -1,42 +1,41 @@
-import React from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { 
-  faTint, 
-  faThermometerHalf, 
-  faWater, 
+import React from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faTint,
+  faThermometerHalf,
+  faWater,
   faPlay,
   faStop,
   faClock,
-  faExclamationTriangle
-} from '@fortawesome/free-solid-svg-icons';
+  faExclamationTriangle,
+} from "@fortawesome/free-solid-svg-icons";
 
-function Dashboard({ 
-  sensorData, 
-  systemStatus, 
+function Dashboard({
+  sensorData,
+  systemStatus = {},
   settings,
-  onPumpCommand, 
+  onPumpCommand,
   onModeChange,
-  formatTimestamp 
+  formatTimestamp,
 }) {
-  
   // Get status classes for sensors based on values
   const getSoilHumidityStatus = (value) => {
-    if (!value) return 'unknown';
-    if (value < settings.humidity_threshold) return 'critical';
-    if (value < settings.humidity_threshold + 10) return 'warning';
-    return 'good';
+    if (!value) return "unknown";
+    if (value < settings.humidity_threshold) return "critical";
+    if (value < settings.humidity_threshold + 10) return "warning";
+    return "good";
   };
 
   const getTemperatureStatus = (temp) => {
-    if (!temp) return 'unknown';
-    if (temp < 15 || temp > 35) return 'warning';
-    return 'good';
+    if (!temp) return "unknown";
+    if (temp < 15 || temp > 35) return "warning";
+    return "good";
   };
 
   const getAirHumidityStatus = (humidity) => {
-    if (!humidity) return 'unknown';
-    if (humidity < 30 || humidity > 80) return 'warning';
-    return 'good';
+    if (!humidity) return "unknown";
+    if (humidity < 30 || humidity > 80) return "warning";
+    return "good";
   };
 
   return (
@@ -49,20 +48,20 @@ function Dashboard({
           </div>
           <div className="card-body">
             <div className="mode-display">
-              <span className={`mode-badge ${systemStatus.currentMode}`}>
-                {systemStatus.currentMode?.toUpperCase()}
+              <span className={`mode-badge ${systemStatus?.currentMode}`}>
+                {systemStatus?.currentMode?.toUpperCase()}
               </span>
             </div>
             <div className="mode-controls">
               <button
-                className={`mode-btn ${systemStatus.currentMode === 'auto' ? 'active' : ''}`}
-                onClick={() => onModeChange('auto')}
+                className={`mode-btn ${systemStatus.currentMode === "auto" ? "active" : ""}`}
+                onClick={() => onModeChange("auto")}
               >
                 Auto
               </button>
               <button
-                className={`mode-btn ${systemStatus.currentMode === 'manual' ? 'active' : ''}`}
-                onClick={() => onModeChange('manual')}
+                className={`mode-btn ${systemStatus.currentMode === "manual" ? "active" : ""}`}
+                onClick={() => onModeChange("manual")}
               >
                 Manual
               </button>
@@ -76,30 +75,30 @@ function Dashboard({
           </div>
           <div className="card-body">
             <div className="pump-status">
-              <FontAwesomeIcon 
-                icon={faWater} 
-                className={`pump-icon ${systemStatus.pumpStatus === 'on' ? 'active' : ''}`}
+              <FontAwesomeIcon
+                icon={faWater}
+                className={`pump-icon ${systemStatus?.pumpStatus === "on" ? "active" : ""}`}
               />
-              <span className={`pump-status-text ${systemStatus.pumpStatus}`}>
-                {systemStatus.pumpStatus?.toUpperCase()}
+              <span className={`pump-status-text ${systemStatus?.pumpStatus}`}>
+                {systemStatus?.pumpStatus?.toUpperCase()}
               </span>
             </div>
             <div className="pump-controls">
               <button
-                className={`pump-btn start ${systemStatus.pumpStatus === 'on' ? 'active' : ''}`}
-                onClick={() => onPumpCommand('on')}
-                disabled={systemStatus.currentMode === 'auto'}
+                className={`pump-btn start ${systemStatus.pumpStatus === "on" ? "active" : ""}`}
+                onClick={() => onPumpCommand("on")}
+                disabled={systemStatus?.currentMode === "auto"}
               >
                 <FontAwesomeIcon icon={faPlay} /> Start
               </button>
               <button
-                className={`pump-btn stop ${systemStatus.pumpStatus === 'off' ? 'active' : ''}`}
-                onClick={() => onPumpCommand('off')}
+                className={`pump-btn stop ${systemStatus.pumpStatus === "off" ? "active" : ""}`}
+                onClick={() => onPumpCommand("off")}
               >
                 <FontAwesomeIcon icon={faStop} /> Stop
               </button>
             </div>
-            {systemStatus.currentMode === 'auto' && (
+            {systemStatus.currentMode === "auto" && (
               <p className="pump-note">Manual control disabled in auto mode</p>
             )}
           </div>
@@ -109,7 +108,9 @@ function Dashboard({
       {/* Sensor Data Cards */}
       <div className="sensor-cards">
         {/* Soil Humidity Card */}
-        <div className={`sensor-card soil-humidity ${getSoilHumidityStatus(sensorData?.soil_humidity)}`}>
+        <div
+          className={`sensor-card soil-humidity ${getSoilHumidityStatus(sensorData?.soil_humidity)}`}
+        >
           <div className="card-header">
             <FontAwesomeIcon icon={faTint} />
             <h3>Soil Humidity</h3>
@@ -117,7 +118,7 @@ function Dashboard({
           <div className="card-body">
             <div className="sensor-value">
               <span className="value">
-                {sensorData?.soil_humidity?.toFixed(1) || '--'}
+                {sensorData?.soil_humidity?.toFixed(1) || "--"}
               </span>
               <span className="unit">%</span>
             </div>
@@ -134,7 +135,9 @@ function Dashboard({
         </div>
 
         {/* Temperature Card */}
-        <div className={`sensor-card temperature ${getTemperatureStatus(sensorData?.temperature)}`}>
+        <div
+          className={`sensor-card temperature ${getTemperatureStatus(sensorData?.temperature)}`}
+        >
           <div className="card-header">
             <FontAwesomeIcon icon={faThermometerHalf} />
             <h3>Temperature</h3>
@@ -142,7 +145,7 @@ function Dashboard({
           <div className="card-body">
             <div className="sensor-value">
               <span className="value">
-                {sensorData?.temperature?.toFixed(1) || '--'}
+                {sensorData?.temperature?.toFixed(1) || "--"}
               </span>
               <span className="unit">°C</span>
             </div>
@@ -153,7 +156,9 @@ function Dashboard({
         </div>
 
         {/* Air Humidity Card */}
-        <div className={`sensor-card air-humidity ${getAirHumidityStatus(sensorData?.air_humidity)}`}>
+        <div
+          className={`sensor-card air-humidity ${getAirHumidityStatus(sensorData?.air_humidity)}`}
+        >
           <div className="card-header">
             <FontAwesomeIcon icon={faTint} />
             <h3>Air Humidity</h3>
@@ -161,7 +166,7 @@ function Dashboard({
           <div className="card-body">
             <div className="sensor-value">
               <span className="value">
-                {sensorData?.air_humidity?.toFixed(1) || '--'}
+                {sensorData?.air_humidity?.toFixed(1) || "--"}
               </span>
               <span className="unit">%</span>
             </div>
@@ -185,20 +190,22 @@ function Dashboard({
         <div className="info-card">
           <h3>System Health</h3>
           <div className="health-indicators">
-            <div className={`health-item ${systemStatus.isOnline ? 'good' : 'critical'}`}>
+            <div
+              className={`health-item ${systemStatus.isOnline ? "good" : "critical"}`}
+            >
               <span className="health-label">Connection:</span>
               <span className="health-value">
-                {systemStatus.isOnline ? 'Connected' : 'Disconnected'}
+                {systemStatus.isOnline ? "Connected" : "Disconnected"}
               </span>
             </div>
             <div className="health-item good">
               <span className="health-label">Database:</span>
               <span className="health-value">Active</span>
             </div>
-            <div className={`health-item ${sensorData ? 'good' : 'warning'}`}>
+            <div className={`health-item ${sensorData ? "good" : "warning"}`}>
               <span className="health-label">Sensors:</span>
               <span className="health-value">
-                {sensorData ? 'Reading' : 'No Data'}
+                {sensorData ? "Reading" : "No Data"}
               </span>
             </div>
           </div>
@@ -207,9 +214,16 @@ function Dashboard({
         <div className="info-card">
           <h3>Auto Mode Info</h3>
           <div className="auto-info">
-            <p><strong>Trigger:</strong> {settings.humidity_threshold}% humidity</p>
-            <p><strong>Check Interval:</strong> Every hour</p>
-            <p><strong>Schedule:</strong> Every {settings.scheduled_interval} hours</p>
+            <p>
+              <strong>Trigger:</strong> {settings.humidity_threshold}% humidity
+            </p>
+            <p>
+              <strong>Check Interval:</strong> Every hour
+            </p>
+            <p>
+              <strong>Schedule:</strong> Every {settings.scheduled_interval}{" "}
+              hours
+            </p>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { Line } from 'react-chartjs-2';
-import axios from 'axios';
+import React, { useState, useEffect, useCallback } from "react";
+import { Line } from "react-chartjs-2";
+import axios from "axios";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -10,8 +10,8 @@ import {
   Title,
   Tooltip,
   Legend,
-  TimeScale
-} from 'chart.js';
+  TimeScale,
+} from "chart.js";
 
 // Register Chart.js components
 ChartJS.register(
@@ -22,7 +22,7 @@ ChartJS.register(
   Title,
   Tooltip,
   Legend,
-  TimeScale
+  TimeScale,
 );
 
 function Chart({ apiBaseUrl }) {
@@ -32,78 +32,80 @@ function Chart({ apiBaseUrl }) {
   const [timeRange, setTimeRange] = useState(24); // hours
 
   // Fetch historical data
-  const fetchHistoricalData = async () => {
+  const fetchHistoricalData = useCallback(async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`${apiBaseUrl}/api/history?hours=${timeRange}`);
+      const response = await axios.get(
+        `${apiBaseUrl}/api/history?hours=${timeRange}`,
+      );
       setHistoricalData(response.data);
       setError(null);
     } catch (err) {
-      setError('Failed to fetch historical data');
-      console.error('Historical data error:', err);
+      setError("Failed to fetch historical data");
+      console.error("Historical data error:", err);
     } finally {
       setLoading(false);
     }
-  };
+  }, [apiBaseUrl, timeRange]);
 
   // Process data for Chart.js
   const processChartData = () => {
-    const labels = historicalData.map(item => 
-      new Date(item.timestamp).toLocaleTimeString('en-US', { 
-        hour: '2-digit', 
-        minute: '2-digit',
-        month: 'short',
-        day: 'numeric'
-      })
+    const labels = historicalData.map((item) =>
+      new Date(item.timestamp).toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        month: "short",
+        day: "numeric",
+      }),
     );
 
     return {
       labels,
       datasets: [
         {
-          label: 'Soil Humidity (%)',
-          data: historicalData.map(item => item.soil_humidity),
-          borderColor: '#2ecc71',
-          backgroundColor: 'rgba(46, 204, 113, 0.1)',
+          label: "Soil Humidity (%)",
+          data: historicalData.map((item) => item.soil_humidity),
+          borderColor: "#2ecc71",
+          backgroundColor: "rgba(46, 204, 113, 0.1)",
           borderWidth: 2,
           fill: true,
           tension: 0.4,
-          pointBackgroundColor: '#2ecc71',
-          pointBorderColor: '#ffffff',
-          pointBorderWidth: 2,
-          pointRadius: 4,
-          pointHoverRadius: 6
-        },
-        {
-          label: 'Temperature (°C)',
-          data: historicalData.map(item => item.temperature),
-          borderColor: '#e74c3c',
-          backgroundColor: 'rgba(231, 76, 60, 0.1)',
-          borderWidth: 2,
-          fill: false,
-          tension: 0.4,
-          pointBackgroundColor: '#e74c3c',
-          pointBorderColor: '#ffffff',
+          pointBackgroundColor: "#2ecc71",
+          pointBorderColor: "#ffffff",
           pointBorderWidth: 2,
           pointRadius: 4,
           pointHoverRadius: 6,
-          yAxisID: 'y1'
         },
         {
-          label: 'Air Humidity (%)',
-          data: historicalData.map(item => item.air_humidity),
-          borderColor: '#3498db',
-          backgroundColor: 'rgba(52, 152, 219, 0.1)',
+          label: "Temperature (°C)",
+          data: historicalData.map((item) => item.temperature),
+          borderColor: "#e74c3c",
+          backgroundColor: "rgba(231, 76, 60, 0.1)",
           borderWidth: 2,
           fill: false,
           tension: 0.4,
-          pointBackgroundColor: '#3498db',
-          pointBorderColor: '#ffffff',
+          pointBackgroundColor: "#e74c3c",
+          pointBorderColor: "#ffffff",
           pointBorderWidth: 2,
           pointRadius: 4,
-          pointHoverRadius: 6
-        }
-      ]
+          pointHoverRadius: 6,
+          yAxisID: "y1",
+        },
+        {
+          label: "Air Humidity (%)",
+          data: historicalData.map((item) => item.air_humidity),
+          borderColor: "#3498db",
+          backgroundColor: "rgba(52, 152, 219, 0.1)",
+          borderWidth: 2,
+          fill: false,
+          tension: 0.4,
+          pointBackgroundColor: "#3498db",
+          pointBorderColor: "#ffffff",
+          pointBorderWidth: 2,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+        },
+      ],
     };
   };
 
@@ -113,130 +115,130 @@ function Chart({ apiBaseUrl }) {
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: 'top',
+        position: "top",
         labels: {
-          color: '#333',
+          color: "#333",
           font: {
             size: 14,
-            weight: '500'
+            weight: "500",
           },
           padding: 20,
           usePointStyle: true,
-          pointStyle: 'circle'
-        }
+          pointStyle: "circle",
+        },
       },
       title: {
         display: true,
         text: `Sensor Data - Last ${timeRange} Hours`,
-        color: '#333',
+        color: "#333",
         font: {
           size: 18,
-          weight: '600'
+          weight: "600",
         },
-        padding: 20
+        padding: 20,
       },
       tooltip: {
-        mode: 'index',
+        mode: "index",
         intersect: false,
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
-        titleColor: '#fff',
-        bodyColor: '#fff',
-        borderColor: '#2ecc71',
+        backgroundColor: "rgba(0, 0, 0, 0.8)",
+        titleColor: "#fff",
+        bodyColor: "#fff",
+        borderColor: "#2ecc71",
         borderWidth: 1,
         cornerRadius: 8,
         displayColors: true,
         callbacks: {
-          label: function(context) {
-            let label = context.dataset.label || '';
+          label: function (context) {
+            let label = context.dataset.label || "";
             if (label) {
-              label += ': ';
+              label += ": ";
             }
             if (context.parsed.y !== null) {
-              if (context.dataset.label === 'Temperature (°C)') {
-                label += context.parsed.y.toFixed(1) + '°C';
+              if (context.dataset.label === "Temperature (°C)") {
+                label += context.parsed.y.toFixed(1) + "°C";
               } else {
-                label += context.parsed.y.toFixed(1) + '%';
+                label += context.parsed.y.toFixed(1) + "%";
               }
             }
             return label;
-          }
-        }
-      }
+          },
+        },
+      },
     },
     interaction: {
-      mode: 'nearest',
-      axis: 'x',
-      intersect: false
+      mode: "nearest",
+      axis: "x",
+      intersect: false,
     },
     scales: {
       x: {
         display: true,
         title: {
           display: true,
-          text: 'Time',
-          color: '#666',
+          text: "Time",
+          color: "#666",
           font: {
             size: 14,
-            weight: '500'
-          }
+            weight: "500",
+          },
         },
         grid: {
-          color: 'rgba(0, 0, 0, 0.1)'
+          color: "rgba(0, 0, 0, 0.1)",
         },
         ticks: {
-          color: '#666',
-          maxTicksLimit: 12
-        }
+          color: "#666",
+          maxTicksLimit: 12,
+        },
       },
       y: {
-        type: 'linear',
+        type: "linear",
         display: true,
-        position: 'left',
+        position: "left",
         title: {
           display: true,
-          text: 'Humidity (%)',
-          color: '#666',
+          text: "Humidity (%)",
+          color: "#666",
           font: {
             size: 14,
-            weight: '500'
-          }
+            weight: "500",
+          },
         },
         min: 0,
         max: 100,
         grid: {
-          color: 'rgba(0, 0, 0, 0.1)'
+          color: "rgba(0, 0, 0, 0.1)",
         },
         ticks: {
-          color: '#666'
-        }
+          color: "#666",
+        },
       },
       y1: {
-        type: 'linear',
+        type: "linear",
         display: true,
-        position: 'right',
+        position: "right",
         title: {
           display: true,
-          text: 'Temperature (°C)',
-          color: '#666',
+          text: "Temperature (°C)",
+          color: "#666",
           font: {
             size: 14,
-            weight: '500'
-          }
+            weight: "500",
+          },
         },
         grid: {
           drawOnChartArea: false,
         },
         ticks: {
-          color: '#666'
-        }
-      }
-    }
+          color: "#666",
+        },
+      },
+    },
   };
 
   // Fetch data on component mount and time range change
   useEffect(() => {
     fetchHistoricalData();
-  }, [timeRange]);
+  }, [timeRange, fetchHistoricalData]);
 
   // Auto-refresh every 30 seconds
   useEffect(() => {
@@ -244,7 +246,7 @@ function Chart({ apiBaseUrl }) {
       fetchHistoricalData();
     }, 30000);
     return () => clearInterval(interval);
-  }, [timeRange]);
+  }, [fetchHistoricalData]);
 
   return (
     <div className="chart-container">
@@ -252,9 +254,9 @@ function Chart({ apiBaseUrl }) {
         <h2>Sensor History</h2>
         <div className="time-range-controls">
           <label htmlFor="time-range">Time Range:</label>
-          <select 
-            id="time-range" 
-            value={timeRange} 
+          <select
+            id="time-range"
+            value={timeRange}
             onChange={(e) => setTimeRange(parseInt(e.target.value))}
           >
             <option value={1}>Last Hour</option>
@@ -285,7 +287,10 @@ function Chart({ apiBaseUrl }) {
       ) : historicalData.length === 0 ? (
         <div className="no-data">
           <p>No historical data available for the selected time range.</p>
-          <p>Data will appear here once the Arduino starts sending sensor readings.</p>
+          <p>
+            Data will appear here once the Arduino starts sending sensor
+            readings.
+          </p>
         </div>
       ) : (
         <div className="chart-wrapper">
@@ -300,23 +305,86 @@ function Chart({ apiBaseUrl }) {
           <div className="summary-cards">
             <div className="summary-card">
               <h4>Soil Humidity</h4>
-              <p><strong>Average:</strong> {(historicalData.reduce((sum, item) => sum + item.soil_humidity, 0) / historicalData.length).toFixed(1)}%</p>
-              <p><strong>Min:</strong> {Math.min(...historicalData.map(item => item.soil_humidity)).toFixed(1)}%</p>
-              <p><strong>Max:</strong> {Math.max(...historicalData.map(item => item.soil_humidity)).toFixed(1)}%</p>
+              <p>
+                <strong>Average:</strong>{" "}
+                {(
+                  historicalData.reduce(
+                    (sum, item) => sum + item.soil_humidity,
+                    0,
+                  ) / historicalData.length
+                ).toFixed(1)}
+                %
+              </p>
+              <p>
+                <strong>Min:</strong>{" "}
+                {Math.min(
+                  ...historicalData.map((item) => item.soil_humidity),
+                ).toFixed(1)}
+                %
+              </p>
+              <p>
+                <strong>Max:</strong>{" "}
+                {Math.max(
+                  ...historicalData.map((item) => item.soil_humidity),
+                ).toFixed(1)}
+                %
+              </p>
             </div>
-            
+
             <div className="summary-card">
               <h4>Temperature</h4>
-              <p><strong>Average:</strong> {(historicalData.reduce((sum, item) => sum + item.temperature, 0) / historicalData.length).toFixed(1)}°C</p>
-              <p><strong>Min:</strong> {Math.min(...historicalData.map(item => item.temperature)).toFixed(1)}°C</p>
-              <p><strong>Max:</strong> {Math.max(...historicalData.map(item => item.temperature)).toFixed(1)}°C</p>
+              <p>
+                <strong>Average:</strong>{" "}
+                {(
+                  historicalData.reduce(
+                    (sum, item) => sum + item.temperature,
+                    0,
+                  ) / historicalData.length
+                ).toFixed(1)}
+                °C
+              </p>
+              <p>
+                <strong>Min:</strong>{" "}
+                {Math.min(
+                  ...historicalData.map((item) => item.temperature),
+                ).toFixed(1)}
+                °C
+              </p>
+              <p>
+                <strong>Max:</strong>{" "}
+                {Math.max(
+                  ...historicalData.map((item) => item.temperature),
+                ).toFixed(1)}
+                °C
+              </p>
             </div>
-            
+
             <div className="summary-card">
               <h4>Air Humidity</h4>
-              <p><strong>Average:</strong> {(historicalData.reduce((sum, item) => sum + item.air_humidity, 0) / historicalData.length).toFixed(1)}%</p>
-              <p><strong>Min:</strong> {Math.min(...historicalData.map(item => item.air_humidity)).toFixed(1)}%</p>
-              <p><strong>Max:</strong> {Math.max(...historicalData.map(item => item.air_humidity)).toFixed(1)}%</p>
+              <p>
+                <strong>Average:</strong>{" "}
+                {(
+                  historicalData.reduce(
+                    (sum, item) => sum + item.air_humidity,
+                    0,
+                  ) / historicalData.length
+                ).toFixed(1)}
+                %
+              </p>
+              <p>
+                <strong>Min:</strong>{" "}
+                {Math.min(
+                  ...historicalData.map((item) => item.air_humidity),
+                ).toFixed(1)}
+                %
+              </p>
+              <p>
+                <strong>Max:</strong>{" "}
+                {Math.max(
+                  ...historicalData.map((item) => item.air_humidity),
+                ).toFixed(1)}
+                %
+              </p>
             </div>
           </div>
         </div>

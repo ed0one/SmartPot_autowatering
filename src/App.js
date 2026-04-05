@@ -1,41 +1,30 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { 
-  faTint, 
-  faThermometerHalf, 
-  faWater, 
-  faCog, 
-  faPowerOff,
-  faPlay,
-  faStop,
-  faMoon,
-  faSun,
-  faLeaf
-} from '@fortawesome/free-solid-svg-icons';
-import PlantCareIcon from './components/PlantCareIcon';
-import Dashboard from './components/Dashboard';
-import Settings from './components/Settings';
-import Chart from './components/Chart';
-import './App.css';
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCog, faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
+import PlantCareIcon from "./components/PlantCareIcon";
+import Dashboard from "./components/Dashboard";
+import Settings from "./components/Settings";
+import Chart from "./components/Chart";
+import "./App.css";
 
-const API_BASE_URL = process.env.NODE_ENV === 'production' 
-  ? '' 
-  : 'http://172.20.10.2:5001';
+const API_BASE_URL =
+  process.env.REACT_APP_API_URL ||
+  (process.env.NODE_ENV === "production" ? "" : "http://172.20.10.2:5001");
 
 function App() {
-  const [currentView, setCurrentView] = useState('dashboard');
+  const [currentView, setCurrentView] = useState("dashboard");
   const [darkMode, setDarkMode] = useState(false);
   const [sensorData, setSensorData] = useState(null);
   const [systemStatus, setSystemStatus] = useState({
     isOnline: false,
-    pumpStatus: 'off',
-    currentMode: 'auto'
+    pumpStatus: "off",
+    currentMode: "auto",
   });
   const [settings, setSettings] = useState({
     humidity_threshold: 30,
-    watering_mode: 'auto',
-    scheduled_interval: 12
+    watering_mode: "auto",
+    scheduled_interval: 12,
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -49,8 +38,8 @@ function App() {
       setSettings(response.data.settings);
       setError(null);
     } catch (err) {
-      setError('Failed to fetch data from server');
-      console.error('API Error:', err);
+      setError("Failed to fetch data from server");
+      console.error("API Error:", err);
     } finally {
       setLoading(false);
     }
@@ -62,8 +51,8 @@ function App() {
       await axios.post(`${API_BASE_URL}/api/command`, { pump: command });
       await fetchLatestData(); // Refresh data after command
     } catch (err) {
-      setError('Failed to send pump command');
-      console.error('Command Error:', err);
+      setError("Failed to send pump command");
+      console.error("Command Error:", err);
     }
   };
 
@@ -74,8 +63,8 @@ function App() {
       await axios.put(`${API_BASE_URL}/api/settings`, { watering_mode: mode });
       await fetchLatestData();
     } catch (err) {
-      setError('Failed to change watering mode');
-      console.error('Mode Change Error:', err);
+      setError("Failed to change watering mode");
+      console.error("Mode Change Error:", err);
     }
   };
 
@@ -85,14 +74,14 @@ function App() {
       await axios.put(`${API_BASE_URL}/api/settings`, newSettings);
       await fetchLatestData();
     } catch (err) {
-      setError('Failed to update settings');
-      console.error('Settings Error:', err);
+      setError("Failed to update settings");
+      console.error("Settings Error:", err);
     }
   };
 
   // Format timestamp
   const formatTimestamp = (timestamp) => {
-    if (!timestamp) return 'Never';
+    if (!timestamp) return "Never";
     return new Date(timestamp).toLocaleString();
   };
 
@@ -111,9 +100,9 @@ function App() {
   // Apply dark mode class to body
   useEffect(() => {
     if (darkMode) {
-      document.body.classList.add('dark-mode');
+      document.body.classList.add("dark-mode");
     } else {
-      document.body.classList.remove('dark-mode');
+      document.body.classList.remove("dark-mode");
     }
   }, [darkMode]);
 
@@ -129,7 +118,7 @@ function App() {
   }
 
   return (
-    <div className={`app ${darkMode ? 'dark-mode' : ''}`}>
+    <div className={`app ${darkMode ? "dark-mode" : ""}`}>
       {/* Navigation Header */}
       <header className="app-header">
         <div className="header-left">
@@ -138,24 +127,24 @@ function App() {
             <h1>PlantCare</h1>
           </div>
         </div>
-        
+
         <div className="header-center">
           <nav className="nav-tabs">
-            <button 
-              className={currentView === 'dashboard' ? 'active' : ''}
-              onClick={() => setCurrentView('dashboard')}
+            <button
+              className={currentView === "dashboard" ? "active" : ""}
+              onClick={() => setCurrentView("dashboard")}
             >
               Dashboard
             </button>
-            <button 
-              className={currentView === 'chart' ? 'active' : ''}
-              onClick={() => setCurrentView('chart')}
+            <button
+              className={currentView === "chart" ? "active" : ""}
+              onClick={() => setCurrentView("chart")}
             >
               History
             </button>
-            <button 
-              className={currentView === 'settings' ? 'active' : ''}
-              onClick={() => setCurrentView('settings')}
+            <button
+              className={currentView === "settings" ? "active" : ""}
+              onClick={() => setCurrentView("settings")}
             >
               <FontAwesomeIcon icon={faCog} /> Settings
             </button>
@@ -164,8 +153,10 @@ function App() {
 
         <div className="header-right">
           <div className="system-status">
-            <span className={`status-indicator ${systemStatus.isOnline ? 'online' : 'offline'}`}>
-              {systemStatus.isOnline ? 'ONLINE' : 'OFFLINE'}
+            <span
+              className={`status-indicator ${systemStatus.isOnline ? "online" : "offline"}`}
+            >
+              {systemStatus.isOnline ? "ONLINE" : "OFFLINE"}
             </span>
           </div>
           <button className="dark-mode-toggle" onClick={toggleDarkMode}>
@@ -184,7 +175,7 @@ function App() {
 
       {/* Main Content */}
       <main className="app-main">
-        {currentView === 'dashboard' && (
+        {currentView === "dashboard" && (
           <Dashboard
             sensorData={sensorData}
             systemStatus={systemStatus}
@@ -194,16 +185,11 @@ function App() {
             formatTimestamp={formatTimestamp}
           />
         )}
-        
-        {currentView === 'chart' && (
-          <Chart apiBaseUrl={API_BASE_URL} />
-        )}
-        
-        {currentView === 'settings' && (
-          <Settings
-            settings={settings}
-            onUpdateSettings={updateSettings}
-          />
+
+        {currentView === "chart" && <Chart apiBaseUrl={API_BASE_URL} />}
+
+        {currentView === "settings" && (
+          <Settings settings={settings} onUpdateSettings={updateSettings} />
         )}
       </main>
 
