@@ -2,6 +2,10 @@
 
 A React + Node.js dashboard for monitoring and controlling an Arduino/ESP32-based plant watering system. View real-time sensor data, control your water pump, and configure automatic watering — all from any browser.
 
+**Live Demo:** https://plantcare-monitoring.netlify.app
+
+![PlantCare System](docs/images/plantcare-system.svg)
+
 ---
 
 ## Features

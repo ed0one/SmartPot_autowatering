@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E0F6FF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="soilGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#654321;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="potGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#D2691E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#A0522D;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="400" fill="url(#skyGrad)"/>
+  
+  <!-- Cloud -->
+  <g fill="#fff" opacity="0.8">
+    <ellipse cx="650" cy="60" rx="40" ry="25"/>
+    <ellipse cx="690" cy="55" rx="35" ry="22"/>
+    <ellipse cx="720" cy="65" rx="30" ry="18"/>
+    <ellipse cx="670" cy="70" rx="45" ry="20"/>
+  </g>
+  
+  <!-- Dashboard Screen (top right) -->
+  <rect x="520" y="90" width="250" height="160" rx="8" fill="#1a1a2e" stroke="#4CAF50" stroke-width="3"/>
+  <rect x="530" y="100" width="230" height="80" rx="4" fill="#16213e"/>
+  
+  <!-- Mini dashboard icons -->
+  <circle cx="555" cy="120" r="12" fill="#4CAF50" opacity="0.8"/>
+  <rect x="575" y="112" width="60" height="6" rx="3" fill="#4CAF50" opacity="0.6"/>
+  <rect x="575" y="122" width="40" height="6" rx="3" fill="#666"/>
+  
+  <circle cx="555" cy="150" r="12" fill="#2196F3" opacity="0.8"/>
+  <rect x="575" y="142" width="50" height="6" rx="3" fill="#2196F3" opacity="0.6"/>
+  <rect x="575" y="152" width="70" height="6" rx="3" fill="#666"/>
+  
+  <rect x="640" y="110" width="50" height="30" rx="4" fill="#FF9800" opacity="0.8"/>
+  <rect x="650" y="145" width="100" height="40" rx="4" fill="#16213e" stroke="#4CAF50" stroke-width="1"/>
+  
+  <!-- WiFi Signal -->
+  <path d="M635 90 Q645 85, 655 90" stroke="#4CAF50" stroke-width="2" fill="none"/>
+  <path d="M630 85 Q645 78, 660 85" stroke="#4CAF50" stroke-width="2" fill="none"/>
+  <path d="M625 80 Q645 70, 665 80" stroke="#4CAF50" stroke-width="2" fill="none"/>
+  
+  <!-- Plant Pot -->
+  <g transform="translate(150, 180)">
+    <!-- Pot -->
+    <path d="M20 100 L30 180 L170 180 L180 100 Z" fill="url(#potGrad)"/>
+    <ellipse cx="100" cy="100" rx="80" ry="15" fill="#CD853F"/>
+    
+    <!-- Soil -->
+    <ellipse cx="100" cy="100" rx="75" ry="12" fill="url(#soilGrad)"/>
+    
+    <!-- Plant Stem -->
+    <path d="M100 100 Q100 60, 90 40 Q80 20, 100 0" stroke="#228B22" stroke-width="6" fill="none" stroke-linecap="round"/>
+    
+    <!-- Leaves -->
+    <ellipse cx="70" cy="30" rx="25" ry="12" fill="#32CD32" transform="rotate(-30, 70, 30)"/>
+    <ellipse cx="130" cy="25" rx="22" ry="10" fill="#32CD32" transform="rotate(25, 130, 25)"/>
+    <ellipse cx="85" cy="50" rx="20" ry="10" fill="#228B22" transform="rotate(-45, 85, 50)"/>
+    <ellipse cx="120" cy="55" rx="18" ry="9" fill="#228B22" transform="rotate(40, 120, 55)"/>
+    
+    <!-- Flower -->
+    <circle cx="100" cy="-5" r="12" fill="#FF69B4"/>
+    <circle cx="100" cy="-5" r="5" fill="#FFD700"/>
+  </g>
+  
+  <!-- ESP32 Board -->
+  <g transform="translate(60, 250)">
+    <rect x="0" y="0" width="80" height="100" rx="5" fill="#1a472a" stroke="#2d5a3d" stroke-width="2"/>
+    <text x="40" y="50" text-anchor="middle" fill="#4CAF50" font-family="monospace" font-size="10" font-weight="bold">ESP32</text>
+    <text x="40" y="65" text-anchor="middle" fill="#4CAF50" font-family="monospace" font-size="8">DEVKIT</text>
+    
+    <!-- LED -->
+    <circle cx="65" cy="15" r="4" fill="#FF0000" filter="url(#glow)"/>
+    
+    <!-- Pins -->
+    <g fill="#C0C0C0">
+      <rect x="5" y="75" width="4" height="10"/>
+      <rect x="12" y="75" width="4" height="10"/>
+      <rect x="19" y="75" width="4" height="10"/>
+      <rect x="26" y="75" width="4" height="10"/>
+      <rect x="33" y="75" width="4" height="10"/>
+      <rect x="40" y="75" width="4" height="10"/>
+      <rect x="47" y="75" width="4" height="10"/>
+      <rect x="54" y="75" width="4" height="10"/>
+    </g>
+  </g>
+  
+  <!-- Soil Sensor -->
+  <g transform="translate(100, 300)">
+    <rect x="0" y="0" width="60" height="25" rx="3" fill="#333"/>
+    <text x="30" y="16" text-anchor="middle" fill="#fff" font-family="monospace" font-size="8">SOIL</text>
+    <rect x="60" y="8" width="40" height="4" fill="#654321"/>
+  </g>
+  
+  <!-- DHT22 Sensor -->
+  <g transform="translate(200, 250)">
+    <rect x="0" y="0" width="35" height="35" rx="3" fill="#2c3e50"/>
+    <text x="17" y="22" text-anchor="middle" fill="#fff" font-family="monospace" font-size="7">DHT22</text>
+    <circle cx="28" cy="8" r="4" fill="#e74c3c" filter="url(#glow)"/>
+  </g>
+  
+  <!-- Relay Module -->
+  <g transform="translate(280, 260)">
+    <rect x="0" y="0" width="50" height="40" rx="3" fill="#34495e"/>
+    <text x="25" y="15" text-anchor="middle" fill="#fff" font-family="monospace" font-size="7">RELAY</text>
+    <circle cx="15" cy="30" r="5" fill="#27ae60"/>
+    <circle cx="35" cy="30" r="5" fill="#e74c3c"/>
+  </g>
+  
+  <!-- Water Pump -->
+  <g transform="translate(350, 270)">
+    <ellipse cx="25" cy="20" rx="20" ry="25" fill="#7f8c8d" stroke="#95a5a6" stroke-width="2"/>
+    <rect x="20" y="45" width="10" height="15" fill="#3498db"/>
+    <text x="25" y="20" text-anchor="middle" fill="#fff" font-family="monospace" font-size="6">PUMP</text>
+    
+    <!-- Water drops -->
+    <g fill="#3498db" opacity="0.7">
+      <ellipse cx="25" cy="70" rx="3" ry="5"/>
+      <ellipse cx="20" cy="80" rx="2" ry="4"/>
+      <ellipse cx="30" cy="85" rx="2" ry="4"/>
+    </g>
+  </g>
+  
+  <!-- Connection Lines -->
+  <!-- ESP32 to Soil Sensor -->
+  <path d="M140 300 L140 325 L160 325" stroke="#4CAF50" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  
+  <!-- ESP32 to DHT22 -->
+  <path d="M140 280 L200 280 L200 285" stroke="#2196F3" stroke-width="2" fill="none"/>
+  
+  <!-- ESP32 to Relay -->
+  <path d="M140 300 L200 300 L200 300 L280 300" stroke="#FF9800" stroke-width="2" fill="none"/>
+  
+  <!-- Relay to Pump -->
+  <path d="M330 280 L350 280" stroke="#FF9800" stroke-width="2" fill="none"/>
+  
+  <!-- ESP32 to Cloud/Dashboard -->
+  <path d="M140 250 Q200 150, 400 120" stroke="#4CAF50" stroke-width="2" stroke-dasharray="5,5" fill="none"/>
+  <path d="M400 120 Q500 120, 520 130" stroke="#4CAF50" stroke-width="2" stroke-dasharray="5,5" fill="none"/>
+  
+  <!-- Connection Labels -->
+  <g font-family="Arial" font-size="9" fill="#666">
+    <text x="155" y="318">GPIO36</text>
+    <text x="200" y="275">GPIO4</text>
+    <text x="250" y="295">GPIO2</text>
+  </g>
+  
+  <!-- Legend -->
+  <g transform="translate(520, 280)">
+    <rect x="0" y="0" width="200" height="100" rx="5" fill="#fff" opacity="0.9" stroke="#ddd"/>
+    <text x="100" y="18" text-anchor="middle" fill="#333" font-family="Arial" font-size="10" font-weight="bold">Components</text>
+    
+    <rect x="10" y="30" width="12" height="12" fill="#1a472a" rx="2"/>
+    <text x="28" y="40" fill="#333" font-family="Arial" font-size="9">ESP32 Microcontroller</text>
+    
+    <rect x="10" y="48" width="12" height="12" fill="#333" rx="2"/>
+    <text x="28" y="58" fill="#333" font-family="Arial" font-size="9">Soil Moisture Sensor</text>
+    
+    <rect x="10" y="66" width="12" height="12" fill="#2c3e50" rx="2"/>
+    <text x="28" y="76" fill="#333" font-family="Arial" font-size="9">DHT22 (Temp/Humidity)</text>
+    
+    <rect x="10" y="84" width="12" height="12" fill="#34495e" rx="2"/>
+    <text x="28" y="94" fill="#333" font-family="Arial" font-size="9">Relay + Water Pump</text>
+  </g>
+  
+  <!-- Data Flow Arrow -->
+  <g transform="translate(350, 100)">
+    <path d="M0 0 L100 0" stroke="#4CAF50" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <text x="50" y="-8" text-anchor="middle" fill="#4CAF50" font-family="Arial" font-size="9">Sensor Data →</text>
+  </g>
+  
+  <!-- Arrow marker definition -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4CAF50"/>
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" fill="#1a472a" font-family="Arial" font-size="18" font-weight="bold">PlantCare System Architecture</text>
+</svg>
